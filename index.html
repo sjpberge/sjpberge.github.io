@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sean Paul Bergeron</title>
+<meta name="description" content="Sean Paul Bergeron — machine learning engineer working on AI security. Talks and publications.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #fbfaf8;
+    --surface: #ffffff;
+    --text: #1a1a1a;
+    --muted: #5f6368;
+    --faint: #e6e3de;
+    --accent: #0b6e4f;
+    --accent-soft: #e3f1ec;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #111312;
+      --surface: #181b1a;
+      --text: #ececea;
+      --muted: #a0a5a2;
+      --faint: #2a2e2c;
+      --accent: #4cc79a;
+      --accent-soft: #16302a;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #111312;
+    --surface: #181b1a;
+    --text: #ececea;
+    --muted: #a0a5a2;
+    --faint: #2a2e2c;
+    --accent: #4cc79a;
+    --accent-soft: #16302a;
+  }
+
+  * { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--text);
+    font: 16px/1.65 Inter, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+  .wrap { max-width: 760px; margin: 0 auto; padding: 72px 16px 64px; }
+
+  header h1 {
+    font-size: clamp(2rem, 6vw, 2.75rem);
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+    margin: 0 0 8px;
+    font-weight: 700;
+  }
+  .role {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.9rem;
+    color: var(--accent);
+    margin: 0;
+  }
+  .intro { display: flex; align-items: center; gap: 24px; margin: 0 0 28px; }
+  .avatar {
+    width: 128px;
+    height: 128px;
+    border-radius: 50%;
+    object-fit: cover;
+    flex: none;
+    border: 3px solid var(--surface);
+    box-shadow: 0 0 0 1px var(--faint);
+  }
+  @media (max-width: 480px) {
+    .intro { flex-direction: column; align-items: flex-start; gap: 16px; }
+    .avatar { width: 104px; height: 104px; }
+  }
+  .bio { font-size: 1.08rem; color: var(--text); margin: 0 0 24px; max-width: 62ch; }
+
+  .links { display: flex; flex-wrap: wrap; gap: 8px; padding: 0; margin: 0; list-style: none; }
+  .links a {
+    display: inline-block;
+    padding: 6px 14px;
+    border: 1px solid var(--faint);
+    border-radius: 999px;
+    color: var(--text);
+    font-size: 0.9rem;
+    background: var(--surface);
+  }
+  .links a:hover { border-color: var(--accent); color: var(--accent); text-decoration: none; }
+
+  section { margin-top: 64px; }
+  h2 {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+    font-weight: 500;
+    text-transform: uppercase;
+    letter-spacing: 0.12em;
+    color: var(--muted);
+    margin: 0 0 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--faint);
+  }
+
+  .item { margin: 0 0 32px; }
+  .item:last-child { margin-bottom: 0; }
+  .meta {
+    font-family: "JetBrains Mono", ui-monospace, monospace;
+    font-size: 0.8rem;
+    color: var(--muted);
+    margin: 0 0 4px;
+  }
+  .venue {
+    display: inline-block;
+    background: var(--accent-soft);
+    color: var(--accent);
+    padding: 1px 8px;
+    border-radius: 4px;
+    margin-right: 6px;
+    font-weight: 500;
+  }
+  .item h3 { font-size: 1.08rem; line-height: 1.4; margin: 0 0 4px; font-weight: 600; }
+  .item h3 .sub { font-weight: 400; color: var(--muted); }
+  .authors { color: var(--muted); font-size: 0.95rem; margin: 0 0 6px; }
+  .authors strong { color: var(--text); font-weight: 600; }
+  .desc { margin: 0 0 8px; font-size: 0.98rem; }
+  .actions { display: flex; flex-wrap: wrap; gap: 14px; font-size: 0.9rem; font-weight: 500; }
+
+  footer {
+    margin-top: 80px;
+    padding-top: 20px;
+    border-top: 1px solid var(--faint);
+    color: var(--muted);
+    font-size: 0.85rem;
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .theme-toggle {
+    background: none;
+    border: 1px solid var(--faint);
+    color: var(--muted);
+    border-radius: 999px;
+    padding: 2px 12px;
+    font: inherit;
+    cursor: pointer;
+  }
+  .theme-toggle:hover { color: var(--accent); border-color: var(--accent); }
+
+  @media (max-width: 480px) {
+    .wrap { padding-top: 48px; }
+    section { margin-top: 48px; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+
+  <header>
+    <div class="intro">
+      <img class="avatar" src="assets/profile.jpg" alt="Sean Paul Bergeron speaking at Black Hat USA 2025" width="128" height="128" loading="eager">
+      <div>
+        <h1>Sean Paul Bergeron</h1>
+        <p class="role">Machine Learning Engineer · AI Security</p>
+      </div>
+    </div>
+    <p class="bio">
+      I build machine learning systems for security. My work has gone from
+      ML detection models for cybersecurity to securing large language models
+      and AI agents. Lately that means prompt optimization, agentic alignment,
+      and getting LLMs to do useful work with very little labeled data.
+    </p>
+    <ul class="links">
+      <li><a href="https://www.linkedin.com/in/sean-bergeron-9375a8121">LinkedIn</a></li>
+      <li><a href="https://scholar.google.com/citations?user=aGvBk4cAAAAJ">Google Scholar</a></li>
+      <li><a href="https://github.com/sjpberge">GitHub</a></li>
+    </ul>
+  </header>
+
+  <section id="talks">
+    <h2>Talks</h2>
+
+    <article class="item">
+      <p class="meta"><span class="venue">Black Hat USA 2025</span>Las Vegas · Aug 2025</p>
+      <h3>Anomaly Detection Betrayed Us, So We Gave It a New Job
+        <span class="sub">— Enhancing Command Line Classification with Benign Anomalous Data</span></h3>
+      <p class="authors">Ben Gelman, <strong>Sean Bergeron</strong></p>
+      <p class="desc">
+        Rather than relying on anomaly detection to catch attacks, we used it to surface
+        rare but benign command lines, labeled them with LLMs, and used that diverse
+        benign data to make command-line classifiers more robust.
+      </p>
+      <div class="actions">
+        <a href="https://www.youtube.com/watch?v=om5x9aFrnLE">Video</a>
+        <a href="https://i.blackhat.com/BH-USA-25/Presentations/US-25-Gelman-Anomaly-Detection-Betrayed-Us-So-We-Gave-It-A-New-Job-Thursday.pdf">Slides</a>
+      </div>
+    </article>
+
+    <article class="item">
+      <p class="meta"><span class="venue">CAMLIS 2024</span>Arlington, VA · Oct 2024</p>
+      <h3>LLM Backdoor Activations Stick Together</h3>
+      <p class="authors">Tamás Vörös (speaker), Ben Gelman, <strong>Sean Bergeron</strong>, Adarsh Kyadige</p>
+      <p class="desc">
+        Defanging malicious LLMs: models carrying hidden backdoors meant to be
+        triggered by specific inputs.
+      </p>
+      <div class="actions">
+        <a href="https://www.youtube.com/watch?v=CXYZWplLIFE">Video</a>
+        <a href="https://static1.squarespace.com/static/59b5d23659cc681cdd75f9dc/t/6737f6acc5f104211048536d/1731720880693/CAMLIS_2024_Tama%CC%81s+Vo%CC%88ro%CC%88s.pdf">Slides</a>
+      </div>
+    </article>
+  </section>
+
+  <section id="posters">
+    <h2>Posters</h2>
+
+    <article class="item">
+      <p class="meta"><span class="venue">CAMLIS 2024</span>Arlington, VA · Oct 2024</p>
+      <h3>The Revitalization of Small Cybersecurity Models in the New Era of AI</h3>
+      <p class="authors">Ben Gelman, <strong>Sean Bergeron</strong></p>
+      <p class="desc">
+        Using LLMs to improve the training of small, fast cybersecurity models,
+        with command-line classification as the case study.
+      </p>
+    </article>
+  </section>
+
+  <section id="publications">
+    <h2>Publications</h2>
+
+    <article class="item">
+      <p class="meta"><span class="venue">arXiv</span>2026</p>
+      <h3>Unlabeled Prompt Optimization Through Multi-Agent Clustering of Execution Trajectories</h3>
+      <p class="authors"><strong>Sean Paul Bergeron</strong>, Evgeny Livshits, Konstantin Berlin</p>
+      <p class="desc">
+        UPO optimizes prompts without per-sample labels: a reviewer gives feedback on clusters
+        of similar execution trajectories instead of individual samples. Competitive with
+        state-of-the-art methods across classification, generation and agentic tool-use
+        benchmarks, with up to 195× fewer review units.
+      </p>
+      <div class="actions">
+        <a href="https://arxiv.org/abs/2612.06387">arXiv:2612.06387</a>
+      </div>
+    </article>
+
+    <article class="item">
+      <p class="meta"><span class="venue">Book chapter · Springer</span>2024</p>
+      <h3>Phishing and Social Engineering in the Age of LLMs</h3>
+      <p class="authors">Sean Gallagher, Ben Gelman, Salma Taoufiq, Tamás Vörös, Younghoo Lee, Adarsh Kyadige, <strong>Sean Bergeron</strong></p>
+      <p class="desc">
+        In <em>Large Language Models in Cybersecurity: Threats, Exposure and Mitigation</em>
+        (Springer Nature, 2024), pp. 81–86. How LLMs change the threat landscape for
+        phishing and social engineering.
+      </p>
+      <div class="actions">
+        <a href="https://link.springer.com/chapter/10.1007/978-3-031-54827-7_8">Chapter</a>
+        <a href="https://library.oapen.org/handle/20.500.12657/90897">Full book (open access)</a>
+      </div>
+    </article>
+
+    <article class="item">
+      <p class="meta"><span class="venue">IEEE/WIC WI-IAT 2023</span><span class="venue">CAMLIS 2023</span></p>
+      <h3>Web Content Filtering Through Knowledge Distillation of Large Language Models</h3>
+      <p class="authors">Tamás Vörös, <strong>Sean Paul Bergeron</strong>, Konstantin Berlin</p>
+      <p class="desc">
+        LLM-labeled data distilled into a compact URL classifier for 30 web content
+        categories: about 9 points more accurate than the previous state of the art,
+        shrinking the model from about 770M to about 4M parameters.
+      </p>
+      <div class="actions">
+        <a href="https://arxiv.org/abs/2305.05027">arXiv:2305.05027</a>
+        <a href="https://ceur-ws.org/Vol-3652/paper1.pdf">CAMLIS proceedings (PDF)</a>
+      </div>
+    </article>
+
+    <article class="item">
+      <p class="meta"><span class="venue">arXiv</span>2022</p>
+      <h3>Perceived Personality State Estimation in Dyadic and Small Group Interaction with Deep Learning Methods</h3>
+      <p class="authors">Kristian Fenech, Ádám Fodor, <strong>Sean P. Bergeron</strong>, Rachid R. Saboundji, et al.</p>
+      <p class="desc">
+        Deep learning models that estimate how people's personality states are perceived
+        moment to moment in one-on-one and small-group conversations.
+      </p>
+      <div class="actions">
+        <a href="https://arxiv.org/abs/2211.04979">arXiv:2211.04979</a>
+      </div>
+    </article>
+  </section>
+
+  <footer>
+    <span>© <span id="year">2026</span> Sean Paul Bergeron</span>
+    <button class="theme-toggle" id="themeToggle" type="button" aria-label="Toggle dark mode">◐ Theme</button>
+  </footer>
+
+</main>
+<script>
+  document.getElementById('year').textContent = new Date().getFullYear();
+  (function () {
+    var root = document.documentElement;
+    try {
+      var saved = localStorage.getItem('theme');
+      if (saved === 'light' || saved === 'dark') root.setAttribute('data-theme', saved);
+    } catch (e) {}
+    document.getElementById('themeToggle').addEventListener('click', function () {
+      var current = root.getAttribute('data-theme') ||
+        (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+      var next = current === 'dark' ? 'light' : 'dark';
+      root.setAttribute('data-theme', next);
+      try { localStorage.setItem('theme', next); } catch (e) {}
+    });
+  })();
+</script>
+</body>
+</html>
